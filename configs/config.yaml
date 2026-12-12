@@ -1,0 +1,49 @@
+# Experiment plan (frozen before any run)
+# This file follows the pre-registration method from [9]
+
+fixed:
+  replicas: 3                  # for the 3 sites/clinics (Stages 1-2: one replica per site)
+  sensors: 15                  # simulated fridge sensors
+  window_s: 5                  # measurement window length = 5 seconds, one log entry per window
+  epoch_s: 2                   # outages only change at 2 s epoch boundaries
+  excursion_fraction: 0.2      # 20% of windows contain a temperature excursion (outside 2-8 C)
+  warmup_s: 30                 # first 30 s discarded (gives the system time to stabilise)
+  cooldown_s: 10               # faults are disabled during the final 10 s (lets pending commits finish)
+  seeds: [1, 2, 3, 4, 5]       # 5 random seeds per setting
+
+  # condition for a run to be considered valid
+  validity:
+    max_loop_lag_s: 0.1        # max acceptable event-loop delay in seconds (tuned in smoke test, then frozen)
+
+  # acceptable limits for the replication results, decided BEFORE seeing any data
+  replication_tolerance:
+    baseline_term_bumps_vs_dur_over_1p5: 0.25   # baseline term bumps must stay within 25% of duration / 1.5 s
+    prevote_cq_mean_term_bumps_max: 1.0         # mean term increases with PreVote + CheckQuorum; 1.0 is the limit
+    divergence: 0                               # replicas disagreeing on a committed log; permitted value = 0
+
+stage1:                        # RQ1 / H1 / H2
+  raft: [baseline, prevote_cq]
+  partition_s: [10, 30, 60]    # how long one follower is cut off
+  pre_s: 20                    # healthy period before the cut
+  post_s: 60                   # observe recovery after the heal (includes the cooldown)
+
+stage2:                        # RQ2
+  raft: prevote_cq
+  run_s: 300
+  availability: [0.95, 0.85]
+  conditions:                  # rho = temporal correlation, kappa = share of downtime from site faults
+    independent: {rho: 0.0, kappa: 0.0}
+    bursty:      {rho: 0.8, kappa: 0.0}
+    site_k05:    {rho: 0.8, kappa: 0.5}
+    site_k10:    {rho: 0.8, kappa: 1.0}
+
+stage3:                        # RQ3 / H3
+  raft: prevote_cq
+  run_s: 300
+  availability: 0.85
+  rho: 0.8
+  kappa: 1.0                   # all downtime from site faults: isolates the placement effect
+  placements:                  # replicas per site; "conc" = majority in one site, "spread" = none
+    n3: {conc: [2, 1],    spread: [1, 1, 1]}
+    n5: {conc: [3, 1, 1], spread: [2, 2, 1]}
+    n7: {conc: [4, 2, 1], spread: [3, 2, 2]}
