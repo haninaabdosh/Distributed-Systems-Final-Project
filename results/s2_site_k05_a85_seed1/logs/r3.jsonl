@@ -1,0 +1,3 @@
+{"t": 1797061418.8104842, "id": "r3", "ev": "election_start", "term": 2}
+{"t": 1797061418.813673, "id": "r3", "ev": "leader", "term": 2}
+{"t": 1797061509.3631423, "id": "r3", "ev": "stepdown", "term": 2, "why": "checkquorum"}

@@ -1,0 +1,39 @@
+Attaching to harness-1, s2_site_k10_a85_seed5_t0_r1, s2_site_k10_a85_seed5_t0_r2, s2_site_k10_a85_seed5_t0_r3
+
+[Kharness-1 exited with code 0
+
+[Ks2_site_k10_a85_seed5_t0_r3 exited with code 137
+
+[Ks2_site_k10_a85_seed5_t0_r2 exited with code 137
+
+[Ks2_site_k10_a85_seed5_t0_r1 exited with code 137
+
+ Network s2_site_k10_a85_seed5_t0_core Creating 
+ Network s2_site_k10_a85_seed5_t0_ctl Creating 
+ Network s2_site_k10_a85_seed5_t0_ctl Created 
+ Network s2_site_k10_a85_seed5_t0_core Created 
+ Container s2_site_k10_a85_seed5_t0_r1 Creating 
+ Container s2_site_k10_a85_seed5_t0_r3 Creating 
+ Container s2_site_k10_a85_seed5_t0_r2 Creating 
+ Container s2_site_k10_a85_seed5_t0_r1 Created 
+ Container s2_site_k10_a85_seed5_t0_r2 Created 
+ Container s2_site_k10_a85_seed5_t0_r3 Created 
+ Container s2_site_k10_a85_seed5_t0-harness-1 Creating 
+ Container s2_site_k10_a85_seed5_t0-harness-1 Created 
+ Container s2_site_k10_a85_seed5_t0_r2 Starting 
+ Container s2_site_k10_a85_seed5_t0_r1 Starting 
+ Container s2_site_k10_a85_seed5_t0_r3 Starting 
+ Container s2_site_k10_a85_seed5_t0_r2 Started 
+ Container s2_site_k10_a85_seed5_t0_r1 Started 
+ Container s2_site_k10_a85_seed5_t0_r3 Started 
+ Container s2_site_k10_a85_seed5_t0-harness-1 Starting 
+ Container s2_site_k10_a85_seed5_t0-harness-1 Started 
+ Compose Stopping Aborting on container exit...
+ Container s2_site_k10_a85_seed5_t0-harness-1 Stopping 
+ Container s2_site_k10_a85_seed5_t0-harness-1 Stopped 
+ Container s2_site_k10_a85_seed5_t0_r2 Stopping 
+ Container s2_site_k10_a85_seed5_t0_r3 Stopping 
+ Container s2_site_k10_a85_seed5_t0_r1 Stopping 
+ Container s2_site_k10_a85_seed5_t0_r3 Stopped 
+ Container s2_site_k10_a85_seed5_t0_r2 Stopped 
+ Container s2_site_k10_a85_seed5_t0_r1 Stopped 

@@ -1,0 +1,2 @@
+n,kind,runs,quorum_avail,liveness,no_quorum_longest_s,worst_gap,alert_gap_mean,alert_gap_max,msgs_per_commit,divergence
+3,conc,2,"0.97 [0.95, 0.99]","1.00 [1.00, 1.00]","4.00 [2.00, 6.00]","8.41 [6.08, 10.75]","2.71 [2.52, 2.90]","5.01 [5.00, 5.02]","50.12 [49.69, 50.55]","0.00 [0.00, 0.00]"
