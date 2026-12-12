@@ -2,10 +2,10 @@
 # This file follows the pre-registration method from [9]
 
 fixed:
-  replicas: 3                  # for the 3 sites/clinics (Stages 1-2: one replica per site)
-  sensors: 15                  # simulated fridge sensors
-  window_s: 5                  # measurement window length = 5 seconds, one log entry per window
-  epoch_s: 2                   # outages only change at 2 s epoch boundaries
+  replicas: 3       # for the 3 sites/clinics (Stages 1-2: one replica per site)
+  sensors: 15       # simulated fridge sensors
+  window_s: 5       # measurement window length = 5 seconds, one log entry per window
+  epoch_s: 2        # outages only change at 2 s epoch boundaries
   excursion_fraction: 0.2      # 20% of windows contain a temperature excursion (outside 2-8 C)
   warmup_s: 30                 # first 30 s discarded (gives the system time to stabilise)
   cooldown_s: 10               # faults are disabled during the final 10 s (lets pending commits finish)
