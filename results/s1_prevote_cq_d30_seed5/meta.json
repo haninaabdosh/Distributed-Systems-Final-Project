@@ -1,0 +1,1 @@
+{"part": {"victim": "r3", "leader": "r2", "dur": 30, "t_cut": 1797055242.2689047, "t_heal": 1797055272.2630196, "bumps": 0, "term_before": 1, "term_after": 1, "H": 10}, "id": "s1_prevote_cq_d30_seed5", "seed": 5, "t0": 1797055222.2587783, "t_end": 1797055332.2587783, "divergence": 0, "valid": true, "lag_max": 0.0029891970000153374, "lag_n": 0, "msgs": 1130}

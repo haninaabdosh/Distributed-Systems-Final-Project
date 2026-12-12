@@ -1,0 +1,1 @@
+{"part": {"victim": "r1", "leader": "r2", "dur": 10, "t_cut": 1797050605.928188, "t_heal": 1797050615.9238706, "bumps": 6, "term_before": 1, "term_after": 7, "H": 6}, "id": "s1_baseline_d10_seed2", "seed": 2, "t0": 1797050585.9180079, "t_end": 1797050675.9180079, "divergence": 0, "valid": true, "lag_max": 0.003926803999984258, "lag_n": 0, "msgs": 892}

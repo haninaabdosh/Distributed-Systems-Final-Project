@@ -1,6 +1,9 @@
-"""Host-side driver: builds the grid, writes one compose file per run, runs 2 clusters in parallel,
-retries runs rejected by the jitter check. Usage: python orchestrate.py <1|2> [--limit N]"""
-import json, subprocess, sys
+"""Host-side driver. Usage: python run_experiments.py <1|2|3> [--limit N]
+Builds the grid for a stage, writes one compose file per run, runs 2 clusters in parallel,
+and retries runs rejected by the jitter check (up to 3 attempts).
+A Docker network-creation collision ("Pool overlaps") means the run never started, so it is retried
+without using up an attempt."""
+import json, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from queue import Queue
@@ -78,20 +81,30 @@ def build(run, slot, attempt):
 
 
 def execute(run, slot):
-    for attempt in range(3):                            # rerun runs rejected by the jitter check
+    attempt, net_retries = 0, 0
+    while attempt < 3:                                  # up to 3 real attempts (jitter rejections or crashes)
         d, proj = build(run, slot, attempt)
         base = ["docker", "compose", "-f", str(d / "compose.yml"), "-p", proj]
         try:
-            subprocess.run(base + ["up", "--abort-on-container-exit", "--exit-code-from", "harness"],
-                           timeout=run["run_len"] + 240, capture_output=True)
+            r = subprocess.run(base + ["up", "--abort-on-container-exit", "--exit-code-from", "harness"],
+                               timeout=run["run_len"] + 240, capture_output=True, text=True, errors="replace")
+            log = r.stdout + "\n" + r.stderr
         except subprocess.TimeoutExpired:
-            pass
+            log = "TIMEOUT: run took longer than expected\n"
+        (d / "up.log").write_text(log, encoding="utf-8")                       # keep Docker's output for debugging
         subprocess.run(base + ["down", "-v", "--remove-orphans"], capture_output=True)
+        if "Pool overlaps" in log and net_retries < 5:  # Docker could not create the networks: run never started
+            net_retries += 1
+            print(run["id"], f"network collision, retrying ({net_retries}/5)", flush=True)
+            time.sleep(5)
+            continue                                    # same attempt number: does not use up an attempt
         meta = json.loads((d / "meta.json").read_text()) if (d / "meta.json").exists() else {"valid": False}
-        print(run["id"], f"attempt {attempt}", "valid" if meta["valid"] else "REJECTED", flush=True)
+        print(run["id"], f"attempt {attempt}", "valid" if meta["valid"] else "REJECTED",
+              f"lag_max={meta.get('lag_max', 'n/a')}", flush=True)
         if meta["valid"]:
             d.rename(RESULTS / run["id"])               # final name; meta.json there = run is done
             return
+        attempt += 1
     print("GAVE UP:", run["id"], flush=True)
 
 

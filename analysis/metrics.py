@@ -1,5 +1,5 @@
 """Per-run metrics + aggregate tables and plots. Run from the repo root: python analysis/metrics.py"""
-import glob, json
+import glob, json, re
 from pathlib import Path
 import numpy as np, pandas as pd
 import yaml
@@ -9,19 +9,37 @@ import matplotlib.pyplot as plt
 from theory import quorum_prob
 
 
+def load_events(d):
+    """All replica events of one run. Followers that never campaigned have empty logs, which is normal;
+    a run where EVERY log is empty is not (a valid run must have elected a leader), so we warn about it."""
+    frames = [pd.read_json(f, lines=True) for f in glob.glob(str(d / "logs" / "*.jsonl"))
+              if Path(f).stat().st_size > 0]
+    if frames:
+        return pd.concat(frames)
+    print(f"WARNING: {d.name} has no replica events (all logs empty)")
+    return pd.DataFrame({"t": pd.Series(dtype=float), "id": pd.Series(dtype=str),
+                         "ev": pd.Series(dtype=str), "term": pd.Series(dtype=float)})
+
+
 def run_metrics(d):
     d = Path(d)
     meta, w = json.load(open(d / "meta.json")), pd.read_csv(d / "windows.csv")
     ok = w.dropna(subset=["ack"])
     lat = ok.ack - ok.close                                       # commit latency
-    edges = np.r_[meta["t0"], np.sort(ok.ack.values), meta["t_end"]]
+    # Worst commit gap = longest wait between consecutive commit acknowledgements, from the first window
+    # close to the last commit. The cooldown tail after the last window is NOT a gap. If some windows never
+    # committed, the final wait lasted until the run ended, so the run end is added as an edge.
+    edges = np.r_[w.close.min(), np.sort(ok.ack.values)]
+    if len(ok) < len(w):
+        edges = np.r_[edges, meta["t_end"]]
+    worst_gap = np.diff(edges).max() if len(edges) > 1 else np.nan
     m = dict(run=d.name, liveness=len(ok) / len(w), lat_med=lat.median(), lat_p95=lat.quantile(.95),
-             lat_p99=lat.quantile(.99), worst_gap=np.diff(edges).max(),   # longest stretch without a commit
+             lat_p99=lat.quantile(.99), worst_gap=worst_gap,
              divergence=meta["divergence"], msgs_per_commit=meta["msgs"] / max(len(ok), 1))
     exc = w.dropna(subset=["exc"])
     ag = exc.ack.fillna(meta["t_end"]) - exc.exc                  # alert gap (uncommitted counted up to run end)
     m.update(alert_gap_mean=ag.mean(), alert_gap_max=ag.max(), alert_missed=int(exc.ack.isna().sum()))
-    ev = pd.concat([pd.read_json(f, lines=True) for f in glob.glob(str(d / "logs" / "*.jsonl"))])
+    ev = load_events(d)
     m["elections_won"] = int(((ev.ev == "leader") & (ev.t >= meta["t0"])).sum())
     cfg = json.load(open(d / "run.json"))
     if "placement" in cfg:                                        # Stage 3 only
@@ -41,7 +59,7 @@ def run_metrics(d):
             s = line["s"]
             if (line["t"] >= p["t_heal"] and len({x["term"] for x in s}) == 1
                     and sum(x["role"] == "leader" for x in s) == 1 and all(x["commit"] >= p["H"] for x in s)):
-                m["converge_s"] = line["t"] - p["t_heal"]         # post-heal convergence
+                m["converge_s"] = line["t"] - p["t_heal"]         # post-heal convergence (0.25 s resolution)
                 m["reelections"] = int(((ev.ev == "leader") & (ev.t >= p["t_heal"]) & (ev.t <= line["t"])).sum())
                 break
     return m
@@ -119,7 +137,9 @@ def stage3(df, cfg):
 
 
 def main():
-    df = pd.DataFrame([run_metrics(d) for d in sorted(Path("results").glob("s[123]_*")) if (d / "meta.json").exists()])
+    runs = [d for d in sorted(Path("results").glob("s[123]_*"))
+            if (d / "meta.json").exists() and not re.search(r"_t\d$", d.name)]   # skip rejected attempts
+    df = pd.DataFrame([run_metrics(d) for d in runs])
     if df.empty:
         print("No finished runs in results/ yet."); return
     out = Path("results"); out.mkdir(exist_ok=True)

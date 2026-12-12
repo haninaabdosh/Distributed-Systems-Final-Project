@@ -1,0 +1,97 @@
+networks:
+  core:
+    ipam:
+      config:
+      - subnet: 10.77.1.0/24
+    name: s1_baseline_d10_seed5_t1_core
+  ctl:
+    ipam:
+      config:
+      - subnet: 10.78.1.0/24
+    name: s1_baseline_d10_seed5_t1_ctl
+services:
+  harness:
+    command:
+    - python
+    - run.py
+    - /results/run.json
+    depends_on:
+    - r1
+    - r2
+    - r3
+    image: raftlab
+    networks:
+      ctl:
+        ipv4_address: 10.78.1.5
+    volumes:
+    - C:/dev/raft-vaccine/results/s1_baseline_d10_seed5_t1:/results
+    - /var/run/docker.sock:/var/run/docker.sock
+  r1:
+    cap_add:
+    - NET_ADMIN
+    command:
+    - python
+    - node.py
+    container_name: s1_baseline_d10_seed5_t1_r1
+    cpus: 0.5
+    environment:
+      CHECKQUORUM: '0'
+      LOG_DIR: /logs
+      NODE_ID: r1
+      PEERS: r2=10.77.1.12:5000,r3=10.77.1.13:5000
+      PREVOTE: '0'
+    image: raftlab
+    mem_limit: 256m
+    networks:
+      core:
+        ipv4_address: 10.77.1.11
+      ctl:
+        ipv4_address: 10.78.1.11
+    volumes:
+    - C:/dev/raft-vaccine/results/s1_baseline_d10_seed5_t1/logs:/logs
+  r2:
+    cap_add:
+    - NET_ADMIN
+    command:
+    - python
+    - node.py
+    container_name: s1_baseline_d10_seed5_t1_r2
+    cpus: 0.5
+    environment:
+      CHECKQUORUM: '0'
+      LOG_DIR: /logs
+      NODE_ID: r2
+      PEERS: r1=10.77.1.11:5000,r3=10.77.1.13:5000
+      PREVOTE: '0'
+    image: raftlab
+    mem_limit: 256m
+    networks:
+      core:
+        ipv4_address: 10.77.1.12
+      ctl:
+        ipv4_address: 10.78.1.12
+    volumes:
+    - C:/dev/raft-vaccine/results/s1_baseline_d10_seed5_t1/logs:/logs
+  r3:
+    cap_add:
+    - NET_ADMIN
+    command:
+    - python
+    - node.py
+    container_name: s1_baseline_d10_seed5_t1_r3
+    cpus: 0.5
+    environment:
+      CHECKQUORUM: '0'
+      LOG_DIR: /logs
+      NODE_ID: r3
+      PEERS: r1=10.77.1.11:5000,r2=10.77.1.12:5000
+      PREVOTE: '0'
+    image: raftlab
+    mem_limit: 256m
+    networks:
+      core:
+        ipv4_address: 10.77.1.13
+      ctl:
+        ipv4_address: 10.78.1.13
+    volumes:
+    - C:/dev/raft-vaccine/results/s1_baseline_d10_seed5_t1/logs:/logs
