@@ -1,0 +1,6 @@
+{"t": 1797097112.7047114, "id": "r4", "ev": "election_start", "term": 2}
+{"t": 1797097112.7098198, "id": "r4", "ev": "leader", "term": 2}
+{"t": 1797097122.9467983, "id": "r4", "ev": "stepdown", "term": 2, "why": "checkquorum"}
+{"t": 1797097126.2177668, "id": "r4", "ev": "election_start", "term": 3}
+{"t": 1797097126.2214258, "id": "r4", "ev": "leader", "term": 3}
+{"t": 1797097262.921324, "id": "r4", "ev": "stepdown", "term": 3, "why": "checkquorum"}

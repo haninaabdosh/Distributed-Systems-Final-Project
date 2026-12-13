@@ -1,0 +1,55 @@
+Attaching to harness-1, s3_n5_conc_seed4_t0_r1, s3_n5_conc_seed4_t0_r2, s3_n5_conc_seed4_t0_r3, s3_n5_conc_seed4_t0_r4, s3_n5_conc_seed4_t0_r5
+
+[Kharness-1 exited with code 0
+
+[Ks3_n5_conc_seed4_t0_r2 exited with code 137
+
+[Ks3_n5_conc_seed4_t0_r5 exited with code 137
+
+[Ks3_n5_conc_seed4_t0_r1 exited with code 137
+
+[Ks3_n5_conc_seed4_t0_r4 exited with code 137
+
+[Ks3_n5_conc_seed4_t0_r3 exited with code 137
+
+ Network s3_n5_conc_seed4_t0_core Creating 
+ Network s3_n5_conc_seed4_t0_ctl Creating 
+ Network s3_n5_conc_seed4_t0_ctl Created 
+ Network s3_n5_conc_seed4_t0_core Created 
+ Container s3_n5_conc_seed4_t0_r1 Creating 
+ Container s3_n5_conc_seed4_t0_r2 Creating 
+ Container s3_n5_conc_seed4_t0_r3 Creating 
+ Container s3_n5_conc_seed4_t0_r4 Creating 
+ Container s3_n5_conc_seed4_t0_r5 Creating 
+ Container s3_n5_conc_seed4_t0_r4 Created 
+ Container s3_n5_conc_seed4_t0_r3 Created 
+ Container s3_n5_conc_seed4_t0_r2 Created 
+ Container s3_n5_conc_seed4_t0_r1 Created 
+ Container s3_n5_conc_seed4_t0_r5 Created 
+ Container s3_n5_conc_seed4_t0-harness-1 Creating 
+ Container s3_n5_conc_seed4_t0-harness-1 Created 
+ Container s3_n5_conc_seed4_t0_r1 Starting 
+ Container s3_n5_conc_seed4_t0_r2 Starting 
+ Container s3_n5_conc_seed4_t0_r3 Starting 
+ Container s3_n5_conc_seed4_t0_r4 Starting 
+ Container s3_n5_conc_seed4_t0_r5 Starting 
+ Container s3_n5_conc_seed4_t0_r1 Started 
+ Container s3_n5_conc_seed4_t0_r2 Started 
+ Container s3_n5_conc_seed4_t0_r3 Started 
+ Container s3_n5_conc_seed4_t0_r4 Started 
+ Container s3_n5_conc_seed4_t0_r5 Started 
+ Container s3_n5_conc_seed4_t0-harness-1 Starting 
+ Container s3_n5_conc_seed4_t0-harness-1 Started 
+ Compose Stopping Aborting on container exit...
+ Container s3_n5_conc_seed4_t0-harness-1 Stopping 
+ Container s3_n5_conc_seed4_t0-harness-1 Stopped 
+ Container s3_n5_conc_seed4_t0_r2 Stopping 
+ Container s3_n5_conc_seed4_t0_r5 Stopping 
+ Container s3_n5_conc_seed4_t0_r4 Stopping 
+ Container s3_n5_conc_seed4_t0_r3 Stopping 
+ Container s3_n5_conc_seed4_t0_r1 Stopping 
+ Container s3_n5_conc_seed4_t0_r2 Stopped 
+ Container s3_n5_conc_seed4_t0_r5 Stopped 
+ Container s3_n5_conc_seed4_t0_r1 Stopped 
+ Container s3_n5_conc_seed4_t0_r4 Stopped 
+ Container s3_n5_conc_seed4_t0_r3 Stopped 
